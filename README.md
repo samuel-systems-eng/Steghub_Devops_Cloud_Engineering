@@ -71,8 +71,8 @@ A complete deployment of a full-stack Todo application leveraging the MERN (Mong
 - **Full CRUD Testing**: Successfully validated database actions (`POST`, `GET`, `DELETE`) across the AWS firewall utilizing external Postman payloads.
 
 ### 🛠️ Real-World Troubleshooting & Engineering Win
-- **The Problem:** The application backend crashed on boot during initial database connection handshakes, throwing a fatal `MongoParseError` because it contained obsolete configuration properties (`useNewUrlParser` and `useUnifiedTopology`). 
-- **The Root Cause:** These legacy object parameters are deprecation landmines that completely break modern versions of Mongoose (v6+) and Node.js runtimes. 
+- **The Problem:** The application backend crashed on boot during initial database connection handshakes, throwing a fatal `MongoParseError` because it contained obsolete configuration properties (`useNewUrlParser` and `useUnifiedTopology`).
+- **The Root Cause:** These legacy object parameters are deprecation landmines that completely break modern versions of Mongoose (v6+) and Node.js runtimes.
 - **The Engineering Fix:** Refactored the database initialization configuration inside `index.js` via terminal-based Vim, stripping out the obsolete parameters to streamline the connection syntax and leverage native, automated Mongoose asynchronous connection drivers.
 - **Result:** Successfully secured a permanent, live cloud connection to the MongoDB Atlas database cluster without compromising application stability.
 
@@ -112,23 +112,23 @@ Building locally is easy; deploying and debugging in the cloud is where real eng
 ## Project 5: Client-Server Architecture Implementation on AWS
 
 ### 📝 Project Description
-This project demonstrates the practical decoupling of database services from application clients within an enterprise cloud network.  
+This project demonstrates the practical decoupling of database services from application clients within an enterprise cloud network.
 By deploying two distinct Ubuntu 24.04 LTS EC2 instances—one dedicated as a hardened MySQL Server and the other as a lightweight MySQL Client—I established a secure, low-latency multi-tier architecture. The core focus was managing isolated network environments, overriding default local loopback restrictions, and utilizing AWS internal VPC routing for secure data persistence.
 
 ### 🚀 Technical Achievements
 * **Decoupled Architecture**: Successfully separated database infrastructure from client utilities, minimizing the attack surface of the database engine.
-  
+
 * **Network Hardening & Security**: Implemented least-privilege access rules within AWS Security Groups, locking down inbound TCP Port 3306 traffic exclusively to the client's internal private IP.
-  
+
 * **Targeted Identity Access Management (IAM)**: Overrode MySQL’s default local-only restrictions by provisioning a specialized remote user identity authenticated via `mysql_native_password`.
-  
+
 * **Network Daemon Configuration**: Reconfigured the server runtime socket binds (`bind-address = 0.0.0.0`) to accept non-local network interfaces without compromising local routing integrity.
 
 ### 🛠️ Real-World Troubleshooting & Engineering Wins
 * **The "Host Not Allowed" (ERROR 1130) Triumph**: Encountered and resolved the classic remote handshake block where the server rejects the incoming EC2 internal hostname. I diagnosed this as a mismatch between MySQL’s internal host table and the AWS client private IP. Fixed it by mapping exact host wildcards (`'client'@'%'`) to ensure seamless scaling within the VPC.
-  
+
 * **Zero SSH-Tunneling Footprint**: Engineered a network path allowing direct MySQL utility client connections entirely over private AWS backplanes, removing the performance overhead and configuration complexity of SSH port-forwarding tunnels.
-  
+
 * **CRUD Integrity Validation**: Verified structural deployment from the remote client shell by building schemas (`test_db`), seeding data tables, and running complex queries across instances.
 
 
@@ -153,7 +153,7 @@ This repository documents the deployment of a secure, production-grade, two-tier
 
 ## Project 7 - Devops Tooling Website Solution in AWS
 
-This project implements a resilient, multi-node DevOps Tooling Website Solution utilizing a 3-tier architecture pattern within Amazon Web Services (AWS). 
+This project implements a resilient, multi-node DevOps Tooling Website Solution utilizing a 3-tier architecture pattern within Amazon Web Services (AWS).
 
 By decoupling the web application layer, database services, and network storage targets, the design achieves high availability, eliminates deployment drift, and provides an optimized infrastructure ready for horizontal scaling behind an Application Load Balancer.
 
@@ -171,7 +171,7 @@ By decoupling the web application layer, database services, and network storage 
 
 ## Project 8 - "Load Balancer Solution with Apache"
 
-This project demonstrates the implementation of a highly available, fault-tolerant web infrastructure utilizing an Apache HTTP Server as a Layer 7 Application Load Balancer. 
+This project demonstrates the implementation of a highly available, fault-tolerant web infrastructure utilizing an Apache HTTP Server as a Layer 7 Application Load Balancer.
 
 The system routes inbound client traffic across a scalable cluster of Red Hat Enterprise Linux backend web workers, leveraging a centralized Network File System (NFS) for shared data storage and local DNS mappings for streamlined cluster communications.
 
@@ -189,7 +189,7 @@ The system routes inbound client traffic across a scalable cluster of Red Hat En
 
 **Resolved Zombie Network Mounts**: Isolated and cleared a hidden duplicate mount gridlock spanning /`var/www` and `/var/www/html` by executing localized lazy unmount instructions (`umount -l`).
 
-**Fixed App Layer Processing Handshake**: Remediated a 502 Upstream Proxy Error by synchronizing the RHEL php-fpm processing daemon with Apache's configuration match structures.Sanatized Configuration 
+**Fixed App Layer Processing Handshake**: Remediated a 502 Upstream Proxy Error by synchronizing the RHEL php-fpm processing daemon with Apache's configuration match structures.Sanatized Configuration
 
 **Typographical Errors**: Mitigated server crash behaviors by targeting and replacing rich-text smart quote configurations with compliant straight ASCII formatting characters.
 
@@ -353,6 +353,57 @@ This project involved designing and deploying a two-Availability-Zone AWS cloud 
 - Cloud security and resource management.
 - Infrastructure lifecycle and cost-awareness practices.
 
+## Project 16 - Automating Infrastructure with IAC using Terraform
+
+### Project Description
+
+This project demonstrates the use of Terraform Infrastructure as Code (IaC) to automate the provisioning, configuration, inspection and destruction of AWS network infrastructure. The implementation provisions an AWS Virtual Private Cloud (VPC) and dynamically creates public subnets across available Availability Zones in the `eu-north-1` region. It also demonstrates the use of reusable input variables, Terraform data sources, conditional expressions and dynamic CIDR allocation to make infrastructure configuration more flexible and maintainable.
+
+### Technical Achievements
+
+- Configured the Terraform AWS provider to deploy resources in the `eu-north-1` (Stockholm) region.
+- Provisioned an AWS VPC with the CIDR block `172.16.0.0/16`.
+- Used the `aws_availability_zones` data source to retrieve available AWS Availability Zones.
+- Created three public subnets across `eu-north-1a`, `eu-north-1b` and `eu-north-1c`.
+- Used Terraform's `cidrsubnet()` function to dynamically calculate subnet CIDR blocks:
+  - `172.16.0.0/24`
+  - `172.16.1.0/24`
+  - `172.16.2.0/24`
+- Replaced hard-coded configuration values with reusable input variables.
+- Separated variable declarations into `variables.tf` and assigned configuration values through `terraform.tfvars`.
+- Used Terraform's `count` meta-argument and `length()` function to determine the number of subnet resources dynamically.
+- Implemented a conditional expression to allow either a preferred subnet count or automatic selection based on available Availability Zones.
+- Successfully executed Terraform initialization, configuration validation, planning and deployment.
+- Inspected Terraform-managed resources using `terraform state list` and `terraform state show`.
+- Successfully executed `terraform destroy` to remove the four managed AWS resources.
+
+### Troubleshooting and Engineering Wins
+
+- **Dynamic infrastructure configuration:** Refactored the initial configuration to eliminate hard-coded values and improve reusability through variables, data sources and conditional expressions.
+- **CIDR calculation and subnet sizing:** Tested `cidrsubnet()` using `terraform console` and selected an appropriate subnet calculation that preserved the intended `/24` subnet size.
+- **Terraform deployment verification:** Used Terraform plans and state inspection to confirm the resources being created and managed before proceeding with subsequent changes.
+- **AWS endpoint DNS resolution:** Investigated failed Terraform destroy operations caused by temporary DNS resolution problems in the WSL environment.
+- **Network and authentication diagnostics:** Tested external IP connectivity, checked DNS resolution for the AWS EC2 endpoint and verified AWS authentication before retrying the cleanup.
+- **Controlled infrastructure cleanup:** Reviewed the Terraform destroy plan to confirm that only the project VPC and its three subnets would be removed, leaving the AWS default VPC and unrelated resources untouched.
+- **Successful cleanup verification:** Confirmed Terraform reported four resources destroyed and verified that the project VPC no longer appeared in the AWS VPC inventory.
+
+### Tools and Technologies
+
+- Amazon Web Services (AWS)
+- Terraform
+- AWS CLI
+- Ubuntu Linux on Windows Subsystem for Linux (WSL)
+- HashiCorp Configuration Language (HCL)
+- Visual Studio Code
+- Git and GitHub
+
+### Project Outcome
+
+- Successfully automated the provisioning of an AWS VPC and three public subnets using Terraform.
+- Demonstrated reusable and dynamic infrastructure configuration through variables, data sources, conditional expressions and CIDR calculations.
+- Completed the Terraform deployment and destruction lifecycle.
+- Verified that the project-managed AWS network resources were removed following cleanup.
+
 ## Project Repository
 
 This project forms part of my StegHub DevOps and Cloud Engineering training portfolio. The repository contains project documentation, implementation files and supporting materials.
@@ -368,13 +419,13 @@ Main repository: https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engi
 * **[/MEAN_Stack](./04_MEAN_Stack)**: Configuration of MEAN profiles, deploy Mongoose schemas and database models, and sanitize code scripts.
 * **[/CLIENT_SERVER_ARCHITECTURE](./05_CLIENT_SERVER_ARCHITECTURE)**: Configuration of decoupled multi-tier AWS EC2 environments, deployment of secure MySQL network daemons, and troubleshooting of host-based authentication blocks.
 * **[/WEB_SOLUTION_WITH_WORDPRESS](./06_WEB_SOLUTION_WITH_WORDPRESS)**: Implementation of web solution with wordpress, detailed implementation files, networking parameters, and core storage mapping scripts for this web deployment can be found in the active project directory.
-* **[/DEVOPS_TOOLING_WEBSITE_SOLUTION](./07_DEVOPS_TOOLING_WEBSITE_SOLUTION)**: 
+* **[/DEVOPS_TOOLING_WEBSITE_SOLUTION](./07_DEVOPS_TOOLING_WEBSITE_SOLUTION)**:
 The complete codebase, database schemas, and configuration scripts can be explored directly in the main project tree.
-* **[/LOADBALANCER_SOLUTION_WITH_APACHE](./08_LOADBALANCER_WITH_APACHE)**: 
+* **[/LOADBALANCER_SOLUTION_WITH_APACHE](./08_LOADBALANCER_WITH_APACHE)**:
 The complete folder hierarchy, configuration scripts, and documentation files can be accessed directly inside the StegHub DevOps Cloud Engineering Repository.
-* **[/TOOLING WEBSITE DEPLOYMENT AUTOMATION WITH CI USING JENKINS](./09_TOOLING_WEBSITE_WITH_CI_JENKINS)**: 
+* **[/TOOLING WEBSITE DEPLOYMENT AUTOMATION WITH CI USING JENKINS](./09_TOOLING_WEBSITE_WITH_CI_JENKINS)**:
 The complete layout of deployment configuration files, automation scripts, and workflow document tracking can be viewed directly within the main source directory of the Steghub Devops Cloud Engineering Repository.
-* **[/LOAD BALANCER SOLUTION WITH NGINX AND SSL/TLS](./10_LOADBALANCER_WITH_NGINX_SSL)**: 
+* **[/LOAD BALANCER SOLUTION WITH NGINX AND SSL/TLS](./10_LOADBALANCER_WITH_NGINX_SSL)**:
 The underlying architectural scripts, Nginx proxy files, and detailed implementation configuration configurations can be reviewed directly within the [Steghub DevOps Cloud Engineering Repository](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering).
 
 * **[/ANSIBLE CONFIGURATION MANAGEMENT](./11_ANSIBLE_CONFIGURATION_MANAGEMENT)**:
@@ -390,4 +441,7 @@ This repository maintains a fully modularized Ansible playbook system separated 
 The complete live directory hierarchy, modularized Ansible inventory maps, custom project files, and automated deployment script manifests for this continuous integration milestone can be reviewed in detail directly on the primary tracking branch at [samuel-systems-eng/Steghub_Devops_Cloud_Engineering](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering).
 
 * **[/AWS CLOUD SOLUTION FOR TWO (2) COMPANY WEBSITES USING REVERSE PROXY TECHNOLOGY](./15_AWS_CLOUD_SOLUTION)**:
-The repository is organised into project-specific directories containing implementation files, configuration scripts, architecture documentation and supporting resources developed throughout the StegHub DevOps and Cloud Engineering programme. Explore the [StegHub DevOps and Cloud Engineering GitHub repository](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering) to access the complete project structure and documentation. 
+The repository is organised into project-specific directories containing implementation files, configuration scripts, architecture documentation and supporting resources developed throughout the StegHub DevOps and Cloud Engineering programme. Explore the [StegHub DevOps and Cloud Engineering GitHub repository](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering) to access the complete project structure and documentation.
+
+* **[/AUTOMATING INFRASTRUCTURE WITH IAC USING TERRAFORM (part 1)](./16_AUTOMATING_IAC_WITH_TERRAFORM-1)**:
+This project forms part of my broader StegHub DevOps & Cloud Engineering portfolio, which documents my practical implementations, configuration files, automation scripts and supporting project evidence for automating infrastructure with IAC using terraform. Explore the complete repository and other completed projects here: [StegHub DevOps and Cloud Engineering GitHub repository](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering)
