@@ -50,6 +50,7 @@ The great thing about this is; anytime we need to make a change to the tags, we 
 But, our key-value pairs are hard coded. So, go ahead and work out a fix for that. Simply create variables for each value and use `var.variable_name` as the value to each of the keys. Apply the same best practices for all other resources you are going to create.
 
 **Network Architecture**
+
 ![Deployment architecture drawing](<../Automating_IAC_with_terraform-2_02_images/Deployment architecture drawing.png>)
 
 This project continues from the previous project - [Automating IAC with Terraform - 1](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering/blob/main/16_AUTOMATING_IAC_WITH_TERRAFORM-1/Automating_IAC_with_Terraform_documentation/Automating_IAC_with_Terraform-1.md)
