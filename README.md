@@ -409,6 +409,66 @@ This project demonstrates the use of Terraform Infrastructure as Code (IaC) to a
 This project forms part of my StegHub DevOps and Cloud Engineering training portfolio. The repository contains project documentation, implementation files and supporting materials.
 
 Main repository: https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering
+
+## Project 17 - Automate Infrastructure With IaC using Terraform-2
+
+This project extends the Terraform infrastructure automation work from Project 16 by provisioning a more comprehensive, multi-tier AWS environment. It applies Infrastructure-as-Code principles to networking, identity and access management, security, load balancing, compute, storage and database resources. The project demonstrates the use of Terraform to automate the provisioning, management and lifecycle of AWS infrastructure.
+
+### Infrastructure Lifecycle and Cost Management
+- Applied Terraform resource dependencies and relationships across networking, compute, storage and database components.
+- Verified the removal of principal project resources through read-only AWS checks in the eu-north-1 region.
+- Destroyed temporary lab infrastructure after the exercise to avoid ongoing AWS costs.
+
+### Terraform Automation and Engineering Achievements
+- Automated the provisioning of a multi-tier AWS environment using Terraform.
+- Used Terraform expressions and functions to make infrastructure configuration more dynamic and reusable.
+- Organised Terraform resources into separate configuration files.
+- Applied resource dependencies and relationships across networking, compute, storage and database components.
+- Used Auto Scaling Groups and launch templates to manage EC2 infrastructure.
+- Executed Terraform destruction to remove the temporary lab infrastructure.
+- Confirmed that Terraform destroyed 74 resources and that the Terraform state was empty afterwards.
+- Conducted read-only AWS checks to verify the removal of the principal project resources examined in the eu-north-1 region.
+- Prioritised cost control by destroying the temporary lab infrastructure after the exercise.
+
+### Key Learning Outcomes
+
+- Practical application of Infrastructure as Code using Terraform.
+- Understanding of dynamic Terraform configuration, expressions and functions.
+- Better understanding of AWS multi-tier networking and subnet routing.
+- Experience managing IAM, security groups and cloud resource dependencies.
+- Understanding of load balancing, target groups and Auto Scaling infrastructure.
+- Practical experience with Terraform resource lifecycle management, infrastructure destruction and AWS cost control.
+
+### Technologies and Services
+
+- **Infrastructure as Code:** Terraform
+- **Cloud Platform:** Amazon Web Services (AWS)
+- **Networking:** VPC, Subnets, Internet Gateway, NAT Gateway, Route Tables
+- **Identity and Security:** IAM, Security Groups, AWS Certificate Manager, AWS KMS
+- **Compute and Scaling:** Amazon EC2, Launch Templates, Auto Scaling Groups
+- **Load Balancing:** Application Load Balancer, Target Groups, Listeners
+- **Storage:** Amazon EFS
+- **Database:** Amazon RDS for MySQL
+- **Notifications:** Amazon SNS
+
+## Project Status
+
+- Infrastructure provisioning and Terraform teardown completed.
+- Terraform confirmed that 74 resources were destroyed.
+- Terraform state verified empty after teardown.
+- Temporary lab infrastructure was destroyed to avoid ongoing AWS costs.
+
+### Skills Demonstrated
+
+- Terraform
+- AWS Cloud Infrastructure
+- Infrastructure as Code (IaC)
+- AWS Networking
+- IAM and Cloud Security
+- Auto Scaling and Load Balancing
+- Cloud Resource Lifecycle Management
+- Cost-conscious Cloud Engineering
+
 ---
 
 ## Repository Structure
@@ -445,3 +505,6 @@ The repository is organised into project-specific directories containing impleme
 
 * **[/AUTOMATING INFRASTRUCTURE WITH IAC USING TERRAFORM (part 1)](./16_AUTOMATING_IAC_WITH_TERRAFORM-1)**:
 This project forms part of my broader StegHub DevOps & Cloud Engineering portfolio, which documents my practical implementations, configuration files, automation scripts and supporting project evidence for automating infrastructure with IAC using terraform. Explore the complete repository and other completed projects here: [StegHub DevOps and Cloud Engineering GitHub repository](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering)
+
+* **[/AUTOMATING INFRASTRUCTURE WITH IAC USING TERRAFORM (part 2)](./17_AUTOMATING_IAC_WITH_TERRAFORM-2)**:
+Project 17 configuration files, supporting scripts and documentation are maintained in this repository: [Steghub DevOps and Cloud Engineering – GitHub](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering).
