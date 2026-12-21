@@ -50,24 +50,23 @@ The great thing about this is; anytime we need to make a change to the tags, we 
 But, our key-value pairs are hard coded. So, go ahead and work out a fix for that. Simply create variables for each value and use `var.variable_name` as the value to each of the keys. Apply the same best practices for all other resources you are going to create.
 
 **Network Architecture**
-
-![architecture drawing](<../Automating_IAC_with_terraform-2_images/Deployment architecture drawing.png>)
+![Deployment architecture drawing](<../Automating_IAC_with_terraform-2_02_images/Deployment architecture drawing.png>)
 
 This project continues from the previous project - [Automating IAC with Terraform - 1](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering/blob/main/16_AUTOMATING_IAC_WITH_TERRAFORM-1/Automating_IAC_with_Terraform_documentation/Automating_IAC_with_Terraform-1.md)
 
 ### Automating IAC with Terraform-1 baseline
 
-![project_16_local_baseline.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01a_project_16_local_baseline.png)
+![project_16_local_baseline.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01a_project_16_local_baseline.png)
 
-![project_16_local_baseline](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01b_project_16_local_baseline.png)
+![project_16_local_baseline](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01b_project_16_local_baseline.png)
 
-![project_16_local_baseline](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01c_project_16_local_baseline.png)
+![project_16_local_baseline](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01c_project_16_local_baseline.png)
 
-![project_16_local_baseline](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01d_project_16_two_public_subnets.png)
+![project_16_local_baseline](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01d_project_16_two_public_subnets.png)
 
-![project_16_local_baseline](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01e_updated_variables.tf_file.png)
+![project_16_local_baseline](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01e_updated_variables.tf_file.png)
 
-![project_16_local_baseline](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01f_imported_keypair_into_eu-north-1.png)
+![project_16_local_baseline](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_01f_imported_keypair_into_eu-north-1.png)
 
 ## Networking
 ### Private subnets & best practices
@@ -77,15 +76,15 @@ Create 4 private subnets keeping in mind the following principles:
 - Keep variables and resources in separate files for better code structure and readability.
 - Tag all the resources you have created so far. Explore how to use `format()` and `count()` functions to automatically tag subnets with its respective number.
 
-![declare__private_subnet_variable_count_and_tags](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_02a_declare__private_subnet_variable_count_and_tags.png)
+![declare__private_subnet_variable_count_and_tags](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_02a_declare__private_subnet_variable_count_and_tags.png)
 
-![new_network.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03a_new_network.tf_file.png)
+![new_network.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03a_new_network.tf_file.png)
 
-![confirm_new_network.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03b_confirm_new_network.tf_file.png)
+![confirm_new_network.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03b_confirm_new_network.tf_file.png)
 
-![success_terraform_validate](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03c_success_terraform_validate.png)
+![success_terraform_validate](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_03c_success_terraform_validate.png)
 
-![networking_subnets](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_01_networking_subnets.png)
+![networking_subnets](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_01_networking_subnets.png)
 
 ### Internet Gateways & format() function
 Create an Internet Gateway in a separate Terraform file `internet_gateway.tf`
@@ -101,9 +100,9 @@ resource "aws_internet_gateway" "ig" {
   )
 }
 ```
-![new_internet_gateway.tf_file.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_04_new_internet_gateway.tf_file.png)
+![new_internet_gateway.tf_file.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_04_new_internet_gateway.tf_file.png)
 
-![networking_internet-gateway](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_02_networking_internet-gateway.png)
+![networking_internet-gateway](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_02_networking_internet-gateway.png)
 
 Notice that using `format()` function dynamically generates a unique name for this resource. The first part of the `%s` takes the interpolated value of `aws_vpc.main.id` while the second `%s` appends a literal string `IG` and finally an exclamation mark is added in the end.
 
@@ -166,11 +165,11 @@ Note that:
 - The variable `name` has been declared in `variables.tf`
 - Current AWS provider is version 6.75.0, where that argument `vpc = true` has been removed and replaced with `domain = "vpc"` as used above.
 
-![new_natgateway.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_05_new_natgateway.tf_file.png)
+![new_natgateway.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_05_new_natgateway.tf_file.png)
 
-![networking_elastic_ip_address](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_03a_networking_elastic_ip_address.png)
+![networking_elastic_ip_address](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_03a_networking_elastic_ip_address.png)
 
-![networking_nat_gateway](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_03b_networking_nat_gateway.png)
+![networking_nat_gateway](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_03b_networking_nat_gateway.png)
 
 ### AWS routes
 Create a file called `route_tables.tf` and use it to create routes for both public and private subnets.
@@ -234,18 +233,18 @@ resource "aws_route" "private-nat-route" {
   nat_gateway_id         = aws_nat_gateway.nat.id
 }
 ```
-![_new_route_tables.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_06a_new_route_tables.tf_file.png)
+![_new_route_tables.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_06a_new_route_tables.tf_file.png)
 
-![success_validate_new_route_tables](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_06b_success_validate_new_route_tables.png)
+![success_validate_new_route_tables](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_01_networking/Automating_IAC_with_terraform-2_01_networking_06b_success_validate_new_route_tables.png)
 
 **All route tables**
-![networking_all_route_tables](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04a_networking_all_route_tables.png)
+![networking_all_route_tables](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04a_networking_all_route_tables.png)
 
 **Private route table**
-![net_private_route_table_with_subnets](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04b_net_private_route_table_with_subnets.png)
+![net_private_route_table_with_subnets](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04b_net_private_route_table_with_subnets.png)
 
 **Public route tables**
-![net_public_route_table_with_subnets](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04c_net_public_route_table_with_subnets.png)
+![net_public_route_table_with_subnets](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_04c_net_public_route_table_with_subnets.png)
 
 ## AWS Identity and Access Management
 ### IAM and Roles
@@ -333,9 +332,9 @@ resource "aws_iam_instance_profile" "ip" {
 ```
 When EC2 launch templates are configured, the instance profile allows `instances` to use the `IAM role`.
 
-![new_roles.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_02_AWS_IAM/Automating_IAC_with_terraform-2_02_AWS_IAM_01a_new_roles.tf_file.png)
+![new_roles.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_02_AWS_IAM/Automating_IAC_with_terraform-2_02_AWS_IAM_01a_new_roles.tf_file.png)
 
-![success_validate_roles.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_02_AWS_IAM/Automating_IAC_with_terraform-2_02_AWS_IAM_01b_success_validate_roles.tf_file.png)
+![success_validate_roles.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_02_AWS_IAM/Automating_IAC_with_terraform-2_02_AWS_IAM_01b_success_validate_roles.tf_file.png)
 
 ## Other Resources to be created
 Going by our architecture, we need to do the following:
@@ -608,11 +607,11 @@ resource "aws_security_group_rule" "inbound-mysql-webserver" {
   security_group_id        = aws_security_group.datalayer-sg.id
 }
 ```
-![int_alb_bastion_webserver_data_security_group](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_01b_int_alb_bastion_webserver_data_security_group.png)
+![int_alb_bastion_webserver_data_security_group](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_01b_int_alb_bastion_webserver_data_security_group.png)
 
-![ext_alb_success_validate](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_01a_ext_alb_success_validate.png)
+![ext_alb_success_validate](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_01a_ext_alb_success_validate.png)
 
-![05a_other_resource_security_groups](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_05a_other_resource_security_groups.png)
+![05a_other_resource_security_groups](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_05a_other_resource_security_groups.png)
 
 **Notes:**  
 **1. Security group**  
@@ -638,7 +637,7 @@ aws route53 create-hosted-zone \
   --profile terraform \
   --output json
 ```
-![create_aws_route53](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02a_create_aws_route53.png)
+![create_aws_route53](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02a_create_aws_route53.png)
 **Note:** AWS needs a public hosted zone in which Terraform can create the DNS validation records for the ACM certificate.
 
 2. Check nameservers
@@ -649,10 +648,10 @@ aws route53 get-hosted-zone \
   --query 'DelegationSet.NameServers' \
   --output table
 ```
-![check_aws_route53_nameservers](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02b_check_aws_route53_nameservers.png)
+![check_aws_route53_nameservers](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02b_check_aws_route53_nameservers.png)
 
 3. Update domain nameservers
-![update_website_route53_nameservers](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02c_update_website_route53_nameservers.png)
+![update_website_route53_nameservers](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_02c_update_website_route53_nameservers.png)
 
 #### Create certificate from Amazon Certificate Manager (ACM)
 Create `cert.tf` file and add the following code snippets to it.
@@ -724,13 +723,13 @@ resource "aws_route53_record" "wordpress" {
   }
 }
 ```
-![new_cert.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_03a_new_cert.tf_file.png)
+![new_cert.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_03a_new_cert.tf_file.png)
 
-![03b_cert.tf_added_wordpress_tooling_alb_alias](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_03b_cert.tf_added_wordpress_tooling_alb_alias.png)
+![03b_cert.tf_added_wordpress_tooling_alb_alias](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_03b_cert.tf_added_wordpress_tooling_alb_alias.png)
 
-![other_resource_cert_route53.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_06a_other_resource_cert_route53.png)
+![other_resource_cert_route53.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_06a_other_resource_cert_route53.png)
 
-![other_resource_cert_aws_cert](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_06b_other_resource_cert_aws_cert.png)
+![other_resource_cert_aws_cert](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_06b_other_resource_cert_aws_cert.png)
 
 ### 3. Create an external (Internet facing) Application Load Balancer (ALB)
 Create a file called `alb.tf`
@@ -910,15 +909,15 @@ resource "aws_lb_listener_rule" "tooling-listener" {
   }
 }
 ```
-![04_new_alb.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_04_new_alb.tf_file.png)
+![04_new_alb.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_04_new_alb.tf_file.png)
 
-![other_resource_ext-alb_target-groups](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07a_other_resource_ext-alb_target-groups.png)
+![other_resource_ext-alb_target-groups](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07a_other_resource_ext-alb_target-groups.png)
 
-![other_resource_ext-alb_all_albs](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07b_other_resource_ext-alb_all_albs.png)
+![other_resource_ext-alb_all_albs](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07b_other_resource_ext-alb_all_albs.png)
 
-![other_resource_ext-alb_target-groups](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07c_other_resource_ext-alb_target-groups.png)
+![other_resource_ext-alb_target-groups](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07c_other_resource_ext-alb_target-groups.png)
 
-![other_resource_ext-alb_target-groups.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07d_other_resource_ext-alb_target-groups.png)
+![other_resource_ext-alb_target-groups.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_07d_other_resource_ext-alb_target-groups.png)
 
 Then create a new file named **output.tf**
 ```
@@ -930,7 +929,7 @@ output "alb_target_group_arn" {
   value = aws_lb_target_group.nginx-tgt.arn
 }
 ```
-![05_new_output.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_05_new_output.tf_file.png)
+![05_new_output.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_05_new_output.tf_file.png)
 
 ### 4. Storage and Database
 #### (4a) Create Elastic File System
@@ -1048,11 +1047,11 @@ resource "aws_efs_access_point" "project17_tooling" {
   })
 }
 ```
-![08_new_etf.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_08_new_etf.tf_file.png)
+![08_new_etf.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_08_new_etf.tf_file.png)
 
-![other_resource_efs_all_efs.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_09a_other_resource_efs_all_efs.png)
+![other_resource_efs_all_efs.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_09a_other_resource_efs_all_efs.png)
 
-![09b_other_resource_efs_access_points](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_09b_other_resource_efs_access_points.png)
+![09b_other_resource_efs_access_points](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_09b_other_resource_efs_access_points.png)
 
 #### (4b) Create MySQL RDS
 Let us create the `RDS` itself using this snippet of code in the `rds.tf` file:
@@ -1094,12 +1093,12 @@ resource "aws_db_instance" "project17_rds" {
   })
 }
 ```
-![new_rds.tf_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_09_new_rds.tf_file.png)
+![new_rds.tf_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_09_new_rds.tf_file.png)
 **Note:** RDS reserves some memory for its operating system and management processes. Hence, t3.small has been chosen as a low-cost adaptation with a 2Gib RAM to forestall any out-of-memory issue during deployment experienced in project 15.
 
-![10a_other_resource_rds_all_rds.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_10a_other_resource_rds_all_rds.png)
+![10a_other_resource_rds_all_rds.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_10a_other_resource_rds_all_rds.png)
 
-![10b_other_resource_rds_details](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_10b_other_resource_rds_details.png)
+![10b_other_resource_rds_details](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_10b_other_resource_rds_details.png)
 
 ### 5. Create an Auto Scaling Group (ASG)
 Now, we need to configure our ASG to be able to scale the EC2s in and out, depending on the application traffic.
@@ -1118,13 +1117,13 @@ Go through this documentation and understand the argument needed for each of the
 - [Austoscaling](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_group)
 - [Launch-template](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/launch_template)
 
-![06_bastion.sh](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_06_bastion.sh.png)
+![06_bastion.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_06_bastion.sh.png)
 
-![nginx.sh](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_07_nginx.sh.png)
+![nginx.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_07_nginx.sh.png)
 
-![10_new_wordpress.sh_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_10_new_wordpress.sh_file.png)
+![10_new_wordpress.sh_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_10_new_wordpress.sh_file.png)
 
-![11_new_tooling.sh_file](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_11_new_tooling.sh_file.png)
+![11_new_tooling.sh_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_11_new_tooling.sh_file.png)
 
 **Note: Technical Adaptation: Using templatefile() Instead of filebase64() for EC2 User Data**  
 The original Project 17 manual uses Terraform's `filebase64()` function to read and `Base64-encode` user-data scripts for EC2 launch templates. In this implementation, `templatefile()` combined with `base64encode()` is used for the `WordPress`, `Tooling` and `Nginx` launch templates.
@@ -1133,11 +1132,11 @@ The `templatefile()` function renders each script by replacing its Terraform tem
 This does not change the fundamental deployment architecture or the purpose of the original user-data scripts. It provides a more flexible way to configure application instances using values from the infrastructure being provisioned.
 `filebase64()` remains suitable for scripts that do not require dynamic Terraform substitutions, such as static configuration scripts. 
 
-![12_Ubuntu Server 24.04 LTS AMI](<../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_12_Ubuntu Server 24.04 LTS AMI.png>)
+![12_Ubuntu Server 24.04 LTS AMI](<../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_12_Ubuntu Server 24.04 LTS AMI.png>)
 
-![13a_updated_variables.tf](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_13a_updated_variables.tf.png)
+![13a_updated_variables.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_13a_updated_variables.tf.png)
 
-![13b_updated_terraform.tfvars](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_13b_updated_terraform.tfvars.png)
+![13b_updated_terraform.tfvars](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_13b_updated_terraform.tfvars.png)
 
 #### Create `asg-bastion-nginx.tf` and paste the code below;
 ```
@@ -1302,7 +1301,7 @@ resource "aws_autoscaling_attachment" "asg_attachment_nginx" {
   alb_target_group_arn   = aws_lb_target_group.nginx-tgt.arn
 }
 ```
-![14_new_asg-bastion-nginx.tf](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_14_new_asg-bastion-nginx.tf.png)
+![14_new_asg-bastion-nginx.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_14_new_asg-bastion-nginx.tf.png)
 
 #### Create `asg-wordpress-tooling.tf` and paste the code:
 ```
@@ -1465,21 +1464,21 @@ resource "aws_autoscaling_attachment" "asg_attachment_tooling" {
   alb_target_group_arn   = aws_lb_target_group.tooling-tgt.arn
 }
 ```
-![15_new_asg-wordpress-tooling.tf](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_15_new_asg-wordpress-tooling.tf.png)
+![15_new_asg-wordpress-tooling.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_15_new_asg-wordpress-tooling.tf.png)
 **Note:**  
 Both wordpress and tooling launch templates use templatefile() to supply the variables expected by `tooling.sh` and `wordpress.sh`.
 
-![16_final_reviewed_wordpress.sh](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_16_final_reviewed_wordpress.sh.png)
+![16_final_reviewed_wordpress.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_16_final_reviewed_wordpress.sh.png)
 **Note:**
 The previous `wordpress.sh` ran its `efs` mount once `(mount -a`). To make it more reliable, it attempts the mount up to 12 times, waits 10 seconds between failed attempts, verifies that the directory is genuinely mounted, and if all attempts fail, `set -Eeuo pipefail` causes the script to stop rather than silently continue with WordPress files being written to the local instance disk.
 
-![18_final_reviewed_rds.tf](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_18_final_reviewed_rds.tf.png)
+![18_final_reviewed_rds.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_18_final_reviewed_rds.tf.png)
 **Note:**  
 A final check to confirm `MySQL 8.0.35` is available for new instances in the `eu-north-1` region failed. Hence, the database engine was changed to the next available engine - `MuSQL 8.0.46`.
 
-![17_terraform_plan](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_17_terraform_plan.png)
+![17_terraform_plan](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_17_terraform_plan.png)
 
-![19_success_terraform_apply](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_19_success_terraform_apply.png)
+![19_success_terraform_apply](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_19_success_terraform_apply.png)
 **Note:**
 1. During `terraform apply`, the deployment encountered an EC2 instance-launch failure for all ASGs with the message “The requested configuration is currently not supported”. Hence, a check confirmed that the `t2.small` instance type was not supported in the `eu-north-1` region and was changed in all the launch templates (Bastion, Nginx, WordPress and Tooling) to the supported `t3.small` instance type. The remaining deployment completed successfully.
 2. Terraform was used to reconcile the existing resources created with the corrected t3.small launch templates using the commands:
@@ -1495,17 +1494,17 @@ The results showed that:
 - All four launch templates will be updated in place to use the corrected `t3.small` instance type.
 - Overall, Terraform proposes 8 additions, 4 changes and 4 destructions.
 
-![08a_other_resource_asg_launch_templates.p](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08a_other_resource_asg_launch_templates.png)
+![08a_other_resource_asg_launch_templates.p](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08a_other_resource_asg_launch_templates.png)
 
-![08b_other_resource_asg_all_ASGs](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08b_other_resource_asg_all_ASGs.png)
+![08b_other_resource_asg_all_ASGs](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08b_other_resource_asg_all_ASGs.png)
 
-![08c_other_resource_asg_all_instances.](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08c_other_resource_asg_all_instances.png)
+![08c_other_resource_asg_all_instances.](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_08c_other_resource_asg_all_instances.png)
 
-![11a_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11a_other_resource_terraform_destroy.png)
+![11a_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11a_other_resource_terraform_destroy.png)
 
-![11b_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11b_other_resource_terraform_destroy.png)
+![11b_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11b_other_resource_terraform_destroy.png)
 
-![11c_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11c_other_resource_terraform_destroy.png)
+![11c_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11c_other_resource_terraform_destroy.png)
 
 ## Troubleshooting
 **Nginx target group unhealthy**  
@@ -1513,15 +1512,15 @@ A quick check at the health status of wordpress, nginx and tooling target groups
 
 I twas found that the Nginx startup script contained accidental terminal commands at its beginning (before the shebang line), preventing the user-data script from executing correctly as can be seen here:
 
-![nginx.sh](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_07_nginx.sh.png)
+![nginx.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_07_nginx.sh.png)
 
  The two lines were removed leaving a valid Bash script.
  
- ![01a_change_invalid_script](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01a_change_invalid_script.png)
+ ![01a_change_invalid_script](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01a_change_invalid_script.png)
  
  After updating the launch template and replacing the old Nginx instance, the new instance started successfully and passed the HTTPS /healthstatus health check and was confirmed healthy.
 
-![01b_nginx_healthy](../Automating_IAC_with_terraform-2_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01b_nginx_healthy.png)
+![01b_nginx_healthy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01b_nginx_healthy.png)
 
 ## Conclusion
 This project has fully automated the creation of AWS Infrastructure for 2 websites with `Terraform`.
