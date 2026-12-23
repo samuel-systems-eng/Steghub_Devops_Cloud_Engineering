@@ -1,0 +1,15 @@
+# Project 17 - Example Terraform variable configuration
+# Replace placeholder values with your own environment-specific values.
+
+preferred_number_of_private_subnets = 4
+
+# RDS database credentials - use your own secure values
+master_username = "CHANGE_ME"
+
+# AWS EC2 configuration
+ami     = "ami-REPLACE_WITH_VALID_AMI_ID"
+keypair = "REPLACE_WITH_YOUR_AWS_KEY_PAIR_NAME"
+
+# Trusted administrator public IPv4 CIDR.
+# Documentation-only example address; replace with your own public IP.
+trusted_admin_cidr = "203.0.113.10/32"
