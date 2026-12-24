@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
-- [Section 1 - Original Implementation Project 17](#section-1-original-implementation-project-17)
-- [Section 2 - Remediation (corrected) Implementation Project 17](#section-2-remediation-implementation-project-17)
+- [Section 1 - Original Implementation Project 17](#section-1---original-implementation-project-17)
+- [Section 2 - Remediation (corrected) Implementation Project 17](#section-2---remediation-implementation-project-17)
 
 
 ## Section 1 - Original Implementation Project 17
