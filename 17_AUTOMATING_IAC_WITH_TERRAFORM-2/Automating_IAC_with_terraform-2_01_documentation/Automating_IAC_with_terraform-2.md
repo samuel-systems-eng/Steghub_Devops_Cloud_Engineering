@@ -1,13 +1,22 @@
 # Automate Infrastructure With IaC using Terraform - 2
 
+## Table of Contents
+
+- [Section 1 - Original Implementation Project 17](#section-1-original-implementation-project-17)
+- [Section 2 - Remediation (corrected) Implementation Project 17](#section-2-remediation-implementation-project-17)
+
+
+## Section 1 - Original Implementation Project 17
+
 ## Overview
 Two important introductory concepts to understand while working with terraform are `Networking` and `tagging`.
+
 ### Networking
 1. Watch the following videos
-   
-**Eli the Computer Guy videos**  
-(a) [Introduction to Networking](https://www.youtube.com/watch?v=rL8RSFQG8do)  
-(b) [TCP/IP and Subnet Masking](https://www.youtube.com/watch?v=EkNq4TrHP_U)  
+
+**Eli the Computer Guy videos**
+(a) [Introduction to Networking](https://www.youtube.com/watch?v=rL8RSFQG8do)
+(b) [TCP/IP and Subnet Masking](https://www.youtube.com/watch?v=EkNq4TrHP_U)
 
 If you would like to dive deeper into Networking domain, you can watch the entire playlist [here](https://www.youtube.com/playlist?list=PLF360ED1082F6F2A5)
 
@@ -15,9 +24,9 @@ If you would like to dive deeper into Networking domain, you can watch the entir
 
 Read the following golden articles on Networking Terminology, Interfaces, Protocols, IP Address, Subnets, and CIDR Notation by Justin Ellingwood from Digital Ocean.
 
-**Justin Ellingwood blog posts**  
-(a) [Networking Part 1](https://www.digitalocean.com/community/tutorials/an-introduction-to-networking-terminology-interfaces-and-protocols)  
-(b) [Networking Part 2](https://www.digitalocean.com/community/tutorials/understanding-ip-addresses-subnets-and-cidr-notation-for-networking#netmasks-and-subnets)  
+**Justin Ellingwood blog posts**
+(a) [Networking Part 1](https://www.digitalocean.com/community/tutorials/an-introduction-to-networking-terminology-interfaces-and-protocols)
+(b) [Networking Part 2](https://www.digitalocean.com/community/tutorials/understanding-ip-addresses-subnets-and-cidr-notation-for-networking#netmasks-and-subnets)
 
 ### Tagging
 Tagging help in managing resources more efficiently.
@@ -126,10 +135,10 @@ Name = PrvateSubnet-1
 Name = PrvateSubnet-2
 ```
 ### NAT Gateways
-**Create 1 NAT Gateways and 1 Elastic IP (EIP) addresses**  
+**Create 1 NAT Gateways and 1 Elastic IP (EIP) addresses**
 Now use similar approach to create the NAT Gateways in a new file called `natgateway.tf`.
 
-**Note**: We need to create an Elastic IP for the NAT Gateway, and you can see the use of `depends_on` to indicate that the Internet Gateway resource must be available before this should be created. 
+**Note**: We need to create an Elastic IP for the NAT Gateway, and you can see the use of `depends_on` to indicate that the Internet Gateway resource must be available before this should be created.
 
 Although Terraform does a good job to manage dependencies, in most cases, it is good to be explicit.
 
@@ -251,7 +260,7 @@ resource "aws_route" "private-nat-route" {
 ### IAM and Roles
 We want to pass an `IAM` role on EC2 instances to give them access to some specific resources, so we need to do the following:
 
-**1. Create AssumeRole**  
+**1. Create AssumeRole**
 `Assume Role` uses `Security Token Service (STS)` API that returns a set of temporary security credentials that we can use to access `AWS` resources that we may not normally have access to. These temporary credentials consist of an `access key ID`, a `secret access key`, and a `security token`. Typically, we use `AssumeRole` within our account or for cross-account access.
 
 Add the following code to a new file named `roles.tf`
@@ -284,7 +293,7 @@ resource "aws_iam_role" "ec2_instance_role" {
 ```
 The purpose is to allow EC2 instances to assume an IAM role and receive the permissions assigned to that role, without embedding AWS access keys in the instances.
 
-**2. Create IAM policy for this role**  
+**2. Create IAM policy for this role**
 ```
 # Create an IAM policy for the EC2 role
 resource "aws_iam_policy" "policy" {
@@ -314,7 +323,7 @@ resource "aws_iam_policy" "policy" {
 ```
 It allows the `role` to perform EC2 describe operations, such as retrieving information about EC2 resources. It does not grant permission to create, modify or delete EC2 resources.
 
-**3. Attach the Policy to the IAM Role**  
+**3. Attach the Policy to the IAM Role**
 This is where, we will be attaching the policy which we created above, to the role we created in the first step.
 ```
 # Attach the IAM policy to the EC2 role
@@ -323,7 +332,7 @@ resource "aws_iam_role_policy_attachment" "test-attach" {
   policy_arn = aws_iam_policy.policy.arn
 }
 ```
-**4. Create an Instance Profile and interpolate the IAM Role** 
+**4. Create an Instance Profile and interpolate the IAM Role**
 ```
 # Create an EC2 instance profile and associate the IAM role
 resource "aws_iam_instance_profile" "ip" {
@@ -614,8 +623,8 @@ resource "aws_security_group_rule" "inbound-mysql-webserver" {
 
 ![05a_other_resource_security_groups](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_05a_other_resource_security_groups.png)
 
-**Notes:**  
-**1. Security group**  
+**Notes:**
+**1. Security group**
 We used the `aws_security_group_rule` to reference another security group within a security group.
 
 **2 Security consideration – Bastion Host SSH Access**
@@ -624,7 +633,7 @@ For this practical Terraform exercise, SSH access to the bastion host (TCP port 
 
 In a production deployment, SSH access would be restricted to explicitly authorised administrator IP addresses or trusted network ranges. Alternatively, AWS Systems Manager Session Manager could be implemented to provide administrative access without exposing inbound SSH to the internet.
 
-**3. Adjustment**   
+**3. Adjustment**
 HTTPS traffic was adjusted to port 443 instead of port 22.
 
 ### 2. Create Certificate From Amazon Certificate Manager (ACM)
@@ -934,7 +943,7 @@ output "alb_target_group_arn" {
 
 ### 4. Storage and Database
 #### (4a) Create Elastic File System
-In order to create an EFS we need to create a [KMS key](https://aws.amazon.com/kms/getting-started/).  
+In order to create an EFS we need to create a [KMS key](https://aws.amazon.com/kms/getting-started/).
 AWS Key Management Service (KMS) makes it easy to create and manage cryptographic keys and control its use across a wide range of AWS services and also in your applications.
 
 Add the following code to **efs.tf**
@@ -1106,11 +1115,11 @@ Now, we need to configure our ASG to be able to scale the EC2s in and out, depen
 
 Before we start configuring an ASG, we need to create the `launch template` and the the `AMI` needed. For now we are going to use a random AMI from AWS, then in project 19, we will use `Packer` to create our ami.
 
-Based on the architecture we need for Auto Scaling groups for `bastion`, `nginx`, `wordpress` and `tooling`, we will create two files:   
-(a) `asg-bastion-nginx.tf` will contain Launch Template and Austoscaling group for Bastion and Nginx, while   
+Based on the architecture we need for Auto Scaling groups for `bastion`, `nginx`, `wordpress` and `tooling`, we will create two files:
+(a) `asg-bastion-nginx.tf` will contain Launch Template and Austoscaling group for Bastion and Nginx, while
 (b) `asg-wordpress-tooling.tf` will contain Launch Template and Austoscaling group for wordpress and tooling.
 
-Useful Terraform Documentation  
+Useful Terraform Documentation
 Go through this documentation and understand the argument needed for each of the resources:
 
 - [SNS-topic](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic)
@@ -1126,12 +1135,12 @@ Go through this documentation and understand the argument needed for each of the
 
 ![11_new_tooling.sh_file](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_11_new_tooling.sh_file.png)
 
-**Note: Technical Adaptation: Using templatefile() Instead of filebase64() for EC2 User Data**  
+**Note: Technical Adaptation: Using templatefile() Instead of filebase64() for EC2 User Data**
 The original Project 17 manual uses Terraform's `filebase64()` function to read and `Base64-encode` user-data scripts for EC2 launch templates. In this implementation, `templatefile()` combined with `base64encode()` is used for the `WordPress`, `Tooling` and `Nginx` launch templates.
 This adaptation is necessary because these scripts require dynamic configuration values generated or supplied by Terraform, including RDS connection details, EFS filesystem and access-point identifiers, and the internal Application Load Balancer DNS name.
 The `templatefile()` function renders each script by replacing its Terraform template placeholders with the appropriate infrastructure values. The resulting script is then passed through `base64encode()` to produce the Base64-encoded user data expected by the EC2 launch template.
 This does not change the fundamental deployment architecture or the purpose of the original user-data scripts. It provides a more flexible way to configure application instances using values from the infrastructure being provisioned.
-`filebase64()` remains suitable for scripts that do not require dynamic Terraform substitutions, such as static configuration scripts. 
+`filebase64()` remains suitable for scripts that do not require dynamic Terraform substitutions, such as static configuration scripts.
 
 ![12_Ubuntu Server 24.04 LTS AMI](<../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_12_Ubuntu Server 24.04 LTS AMI.png>)
 
@@ -1457,7 +1466,7 @@ resource "aws_autoscaling_group" "tooling-asg" {
     aws_efs_mount_target.project17_subnet_2
   ]
 }
-  
+
 # Attach the Tooling Auto Scaling Group to its target group
 
 resource "aws_autoscaling_attachment" "asg_attachment_tooling" {
@@ -1466,7 +1475,7 @@ resource "aws_autoscaling_attachment" "asg_attachment_tooling" {
 }
 ```
 ![15_new_asg-wordpress-tooling.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_15_new_asg-wordpress-tooling.tf.png)
-**Note:**  
+**Note:**
 Both wordpress and tooling launch templates use templatefile() to supply the variables expected by `tooling.sh` and `wordpress.sh`.
 
 ![16_final_reviewed_wordpress.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_16_final_reviewed_wordpress.sh.png)
@@ -1474,7 +1483,7 @@ Both wordpress and tooling launch templates use templatefile() to supply the var
 The previous `wordpress.sh` ran its `efs` mount once `(mount -a`). To make it more reliable, it attempts the mount up to 12 times, waits 10 seconds between failed attempts, verifies that the directory is genuinely mounted, and if all attempts fail, `set -Eeuo pipefail` causes the script to stop rather than silently continue with WordPress files being written to the local instance disk.
 
 ![18_final_reviewed_rds.tf](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_18_final_reviewed_rds.tf.png)
-**Note:**  
+**Note:**
 A final check to confirm `MySQL 8.0.35` is available for new instances in the `eu-north-1` region failed. Hence, the database engine was changed to the next available engine - `MuSQL 8.0.46`.
 
 ![17_terraform_plan](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_17_terraform_plan.png)
@@ -1508,17 +1517,17 @@ The results showed that:
 ![11c_other_resource_terraform_destroy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_aws_screenshots/Automating_IAC_with_terraform-2_aws_screenshots_11c_other_resource_terraform_destroy.png)
 
 ## Troubleshooting
-**Nginx target group unhealthy**  
+**Nginx target group unhealthy**
 A quick check at the health status of wordpress, nginx and tooling target groups showed that the `nginx target group` was unhealthy.
 
-I twas found that the Nginx startup script contained accidental terminal commands at its beginning (before the shebang line), preventing the user-data script from executing correctly as can be seen here:
+It was found that the Nginx startup script contained accidental terminal commands at its beginning (before the shebang line), preventing the user-data script from executing correctly as can be seen here:
 
 ![nginx.sh](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_03_other_resources/Automating_IAC_with_terraform-2_03_other_resources_07_nginx.sh.png)
 
  The two lines were removed leaving a valid Bash script.
- 
+
  ![01a_change_invalid_script](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01a_change_invalid_script.png)
- 
+
  After updating the launch template and replacing the old Nginx instance, the new instance started successfully and passed the HTTPS /healthstatus health check and was confirmed healthy.
 
 ![01b_nginx_healthy](../Automating_IAC_with_terraform-2_02_images/Automating_IAC_with_terraform-2_04_troubleshooting/Automating_IAC_with_terraform-2_04_troubleshooting_01b_nginx_healthy.png)
@@ -1528,393 +1537,173 @@ This project has fully automated the creation of AWS Infrastructure for 2 websit
 
 
 
+# Section 2 - Remediation Implementation Project 17
 
+## Overview
+This section addresses issues raised based on project 17 assessment and feedback.
+Detailed snapshots of remediation implementations can be found [here](../Remediation-terraform-2/Remediation-terraform-2_02_images)
 
+## 1. Terraform Source Code and Repository Structure
+All original Terraform configuration files, Bash scripts, variable definitions, provider configurations and outputs for this project is available on this GitHub repository. [Find here...](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering/tree/main/17_AUTOMATING_IAC_WITH_TERRAFORM-2/Terraform_Source)
 
+ Sensitive files, including Terraform state files, private keys, credentials and confidential variable files are excluded.
+ Provide a sanitised `terraform.tfvars.example` file and an appropriate `.gitignore`.
 
+**Github repository**
+![ithub_terraform_source](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_19a_github_terraform_source.png)
 
+**gitignore file**
+![create_gitignore_file](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_06a_create_gitignore_file.png)
 
+**sanitised terraform.tfvars.example file**
+![example.tf_master_password_removed](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09d_example.tf_master_password_removed.png)
 
+## 2. Security and Access Management
+SSH access was permitted to the bastion host from a trusted administrative IP (/32) address demonstrating a more secure implementation.
 
+![update_bastion.tf_security_rule](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_04a_update_bastion.tf_security_rule.png)
 
+## 3. Database Credential Management
+The remediation introduced credential management using AWS Secrets Manager was adopted with restricted IAM permissions for retrieving the required credentials.
 
+Since sensitive information can be exposed through Terraform state, some actions taken to secure sensitive information included:
+- Exclude .tfstate files from `GitHub` using `gitignore` (see above)
+- Exclude .tfvars files containing real values
+- Exclude Terraform plan files and private keys
+- Publish a sanitised `terraform.tfvars.example`
+- Keep actual credentials out of the published source repository.
 
+Moreover, a separate `IAM` application instance profile was created for applications that need to access `RDS` credentials and separated from IAM infrastructure permissions required by `nginx` and `bastion`. Only the application role receives permission to retrieve the `RDS` secret from Secrets Manager.
+This prevents infrastructure instances from receiving unnecessary access to database credentials.
 
+**IAM role for wordpress and tooling**
 
+![create_dedicated_IAM_role_for_wordpress_tooling_instances](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_08a_create_dedicated_IAM_role_for_wordpress_tooling_instances.png)
 
+![success_separated_IAM_role_for_wordpress_tooling_instances](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_08b_success_separated_IAM_role_for_wordpress_tooling_instances.png)
 
+**RDS managed password implementation**
 
+![rds_managed_master_password](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09a_rds_managed_master_password.png)
 
+![09b_variable.tf_master_password](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09b_variable.tf_master_password.png)
 
+**IAM policy and retrieval**
 
+![09f_roles.tf_IAM_secret_manager_policy](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09f_roles.tf_IAM_secret_manager_policy.png)
 
+![09g_roles.tf_limit_retrieval_to_specific_IAM_secret](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09g_roles.tf_limit_retrieval_to_specific_IAM_secret.png)
 
+**Wordpress and tooling use `Secrets Manager`**
 
+![10b_wordpress_gets_credentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10b_wordpress_gets_credentials_from_secrets_manager.png)
 
+![10c_tooling_gets_credentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10c_tooling_gets_credentials_from_secrets_manager.png)
 
+![10d_tooling.sh_gets_redentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10d_tooling.sh_gets_redentials_from_secrets_manager.png)
 
+**Secure database credential retrieval using AWS Secrets Manager**
 
+The original implementation passed the RDS master username and password to application instances through Terraform user-data, using Base64 encoding. Base64 is an encoding mechanism, not encryption, and therefore does not provide adequate protection for database credentials.
 
+This revised implementation uses Amazon RDS managed master credentials in AWS Secrets Manager. WordPress and Tooling EC2 instances receive the RDS secret ARN and retrieve the credentials at startup using their dedicated application IAM role.
+A narrowly scoped IAM policy grants that role permission to call `secretsmanager:GetSecretValue` on the specific Project 17 RDS secret. This removes the need to pass the database password through Terraform user-data.
 
+Terraform state must still be protected because it can contain sensitive infrastructure information, including secret-related values.
 
 
+## 4. Documentation Accuracy and Consistency
 
+**Final variables.tf configurations**
 
+![final_variable.tf_configuration](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_09h_final_variable.tf_configuration.png)
 
+**Final `rds.tf` configurations**
 
+![final_rds.tf_configuration](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10e_final_rds.tf_configuration.png)
 
+**Final input configurations**
 
+![final_configuration_terraform_tfvars_example_file](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_05b_final_configuration_terraform_tfvars_example_file.png)
 
+####  Authoritative Terraform configuration
 
+The `Terraform source files` published in the Project 17 Terraform_Source directory constitute the authoritative final configuration for all Project 17 infrastructure implementation activities. They reflect the final configuration adopted following troubleshooting and validation. Earlier unsuccessful configuration values are retained only as evidence of the issues encountered and the corrective actions taken.
 
+## 5. End-to-End Infrastructure Validation
 
+The evidence below demonstrate both the WordPress and Tooling applications were accessible through their respective HTTPS domains.
 
+The end-to-end deployment validation demonstrated successful database connectivity through the Tooling application registration process, shared-storage integration through the mounting of the same EFS file system by the WordPress and Tooling instances, and application request routing through the respective load balancers. Both websites were successfully accessed through their HTTPS domains, demonstrating that the deployed infrastructure and applications functioned as intended.
 
+### Wordpress website validation
 
+![wordpress_website_installation](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15a_wordpress_website_installation.png)
 
+![wordpress_install_site_details](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15b_wordpress_install_site_details.png)
 
+![success_wordpress_install](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15c_success_wordpress_install.png)
 
+![success_wordpress_login](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15d_success_wordpress_login.png)
 
+![success_wordpress_login_secure](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15e_success_wordpress_login_secure.png)
 
+![success_wordpress_sample_page](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_15f_success_wordpress_sample_page.png)
 
+### Tooling website validation
 
+![tooling_website_online](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16b_tooling_website_online.png)
 
+![tooling_website_registration](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16d_tooling_website_registration.png)
 
+![tooling_website_online_https](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16c_tooling_website_online_https.png)
 
+![tooling_target_group_healthy](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16a_tooling_target_group_healthy.png)
 
+![tooling_website_login_page](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16f_tooling_website_login_page.png)
 
+![tooling_website_access](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_16e_tooling_website_access.png)
 
+### Shared storage integration (EFS mount)
 
+![wordpress_gets_credentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10b_wordpress_gets_credentials_from_secrets_manager.png)
 
+![tooling_gets_credentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10c_tooling_gets_credentials_from_secrets_manager.png)
 
+![tooling.sh_gets_redentials_from_secrets_manager](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_10d_tooling.sh_gets_redentials_from_secrets_manager.png)
 
+## 6. Terraform Best Practices
 
+1. Evidence of the following commands and their outcomes is shown below:
+```
+    - terraform fmt -check
+    - terraform init
+    - terraform validate
+    - terraform plan
+    - terraform apply
+```
+![success_terraform_init_and_validation](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_12a_success_terraform_init_and_validation.png)
 
+![success_terraform_plan](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_12b_success_terraform_plan.png)
 
+![success_terraform_apply](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_12c_success_terraform_apply.png)
 
+2. The snapshot below demonstrate that running terraform plan after a successful deployment produced no unintended infrastructure changes.
 
+![terraform_post_deployment_drift_no_changes](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_17a_terraform_post_deployment_drift_no_changes.png)
 
+3. The following Terraform cleanup is evidenced below:
 
+![terraform_destroy_plan](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_18a_terraform_destroy_plan.png)
 
+![terraform_destroy_apply_completed](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_18b_terraform_destroy_apply_completed.png)
 
+![confirm_terraform_destroy](../Remediation-terraform-2/Remediation-terraform-2_02_images/Remediation-terraform-2_02_images_18c_confirm_terraform_destroy.png)
 
+## 7. Professional Development and LinkedIn
 
+My learning experience on LinkedIn, highlighting the architecture implemented, the challenges encountered, troubleshooting approach and the lessons learnt are well documented. See original implementation Linkedin post [here](https://lnkd.in/p/eWHNmC8Z) and remediation Linkedin post [here](https://lnkd.in/p/eA7mqmbE).
 
+## 8. Conclusion
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+This remediation implementations strengthen Terraform knowledge, technical due diligence, security consciousness, infrastructure reproducibility and readiness for professional DevOps and Cloud Engineering responsibilities.
