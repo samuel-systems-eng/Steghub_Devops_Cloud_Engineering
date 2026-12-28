@@ -469,6 +469,72 @@ This project extends the Terraform infrastructure automation work from Project 1
 - Cloud Resource Lifecycle Management
 - Cost-conscious Cloud Engineering
 
+## Project 18 - Automate Infrastructure With IaC using Terraform 3 (Refactoring)
+
+This project demonstrates the refactoring and modularisation of an existing AWS infrastructure deployment using Terraform. The objective was to improve infrastructure code organisation, reusability, security, maintainability and state management while preserving the functionality of the deployed environment. The implementation covers remote state configuration, dynamic security-group rules, regional AMI mapping, reusable Terraform modules and deployment verification.
+
+### Technical Achievements
+
+- Configured an Amazon S3 remote backend for Terraform state management.
+- Implemented remote state encryption and versioning.
+- Configured DynamoDB-based state locking to help prevent concurrent state modifications.
+- Refactored security-group rules using Terraform locals and dynamic blocks.
+- Implemented regional AMI mapping for EC2 launch-template configurations.
+- Refactored the infrastructure into reusable Terraform modules:
+  - Networking
+  - Security
+  - Compute
+  - Application Load Balancer (ALB)
+  - Elastic File System (EFS)
+  - Relational Database Service (RDS)
+- Integrated module inputs, outputs and dependencies into the root Terraform configuration.
+- Applied Terraform formatting and validation checks during development.
+- Successfully deployed 69 AWS resources using the refactored configuration.
+- Verified the WordPress and Tooling applications through HTTPS endpoints.
+- Tested Tooling application registration and login functionality.
+- Successfully destroyed all 69 deployed resources after testing.
+
+### Troubleshooting and Engineering Wins
+
+- Addressed regional AMI compatibility by introducing a regional AMI mapping approach for EC2 configurations.
+- Resolved Terraform module integration and dependency challenges through staged validation and root-module integration checks.
+- Improved security-group configuration by replacing repetitive rule definitions with dynamic blocks and reusable local values.
+- Improved infrastructure maintainability by separating related AWS resources into dedicated Terraform modules.
+- Verified the remote backend configuration and observed Terraform state management and locking behaviour.
+- Confirmed application accessibility and functionality after the final infrastructure deployment.
+- Completed infrastructure destruction successfully to avoid leaving unnecessary deployment resources running.
+
+### Technologies and Tools
+
+- Terraform
+- Amazon Web Services (AWS)
+- Amazon S3
+- Amazon DynamoDB
+- Amazon EC2
+- Amazon VPC
+- Application Load Balancer (ALB)
+- Amazon EFS
+- Amazon RDS
+- AWS IAM
+- Terraform modules
+- Linux / Bash
+- Git and GitHub
+
+### Project Evidence
+
+- **Terraform source code:** Available in the `Terraform_Source` directory.
+- **Implementation screenshots:** Available in the `Automating_IAC_with_terraform-3_images` directory.
+- **Self-study notes:** Available in the `Automating_IAC_with_terraform-3_self_study` directory.
+- **Detailed project documentation:** Available in the `Automating_IAC_with_terraform-3_documentation` directory.
+
+## Learning Outcomes
+
+- Practical understanding of Terraform remote state and state locking.
+- Experience refactoring infrastructure code into reusable modules.
+- Improved understanding of AWS infrastructure dependencies and regional configurations.
+- Practical experience validating and testing deployed cloud applications.
+- Appreciation of infrastructure security, maintainability and responsible resource management.
+
 ---
 
 ## Repository Structure
@@ -508,3 +574,6 @@ This project forms part of my broader StegHub DevOps & Cloud Engineering portfol
 
 * **[/AUTOMATING INFRASTRUCTURE WITH IAC USING TERRAFORM (part 2)](./17_AUTOMATING_IAC_WITH_TERRAFORM-2)**:
 Project 17 configuration files, supporting scripts and documentation are maintained in this repository: [Steghub DevOps and Cloud Engineering – GitHub](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering).
+
+* **[/AUTOMATING INFRASTRUCTURE WITH IAC USING TERRAFORM (part 3 - Refactoring)](./18_AUTOMATING_IAC_WITH_TERRAFORM-3)**:
+The Project 18 repository is organised into dedicated directories for the Terraform source code, implementation evidence screenshots, self-study notes and detailed project documentation. The complete project structure and published files can be explored in the [Project 18 GitHub directory](https://github.com/samuel-systems-eng/Steghub_Devops_Cloud_Engineering/tree/main/18_AUTOMATING_IAC_WITH_TERRAFORM-3).
